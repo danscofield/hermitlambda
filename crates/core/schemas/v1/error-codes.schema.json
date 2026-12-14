@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermitlambda.invalid/schemas/v1/error-codes.schema.json",
+  "title": "Fixed error-code set (R-FN-08)",
+  "description": "Core codes. A task type may extend the set with documented codes matching the extension pattern; those are validated by the registry, not by this schema.",
+  "type": "string",
+  "enum": ["INVALID_INPUT", "TIMEOUT", "OUTPUT_TOO_LARGE", "INTERNAL"]
+}

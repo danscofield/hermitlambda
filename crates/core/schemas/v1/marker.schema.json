@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermitlambda.invalid/schemas/v1/marker.schema.json",
+  "title": "Completion marker, _status.json (R-DSP-04)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status"],
+  "properties": {
+    "status": { "enum": ["ok", "error"] },
+    "error_code": {
+      "description": "Core code or a documented per-task-type extension (R-FN-08).",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "ok" } } }, "then": { "not": { "required": ["error_code"] } } }
+  ]
+}

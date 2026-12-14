@@ -1,0 +1,30 @@
+# cargo-deny policy (R-NFR-05, R-NFR-07, R-NFR-09)
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+# pin-utils is unmaintained (no vulnerability). It enters via aws-smithy-http 0.63, the newest
+# release that builds on the pinned 1.93 toolchain; 0.64+ drops it but needs rustc 1.94.1.
+# Remove this entry when the toolchain is bumped.
+ignore = [{ id = "RUSTSEC-2026-0441", reason = "unmaintained only; pulled by AWS SDK builds compatible with rustc 1.93" }]
+
+[licenses]
+version = 2
+allow = ["Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "Unlicense", "CC0-1.0"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+# Native-library bindings in memory-unsafe languages need an entry in native-deps.toml;
+# scripts/check-gates.py enforces that. Common -sys crates are also denied here by default.
+deny = [
+  { crate = "openssl-sys", reason = "native C library; use rustls unless justified in native-deps.toml" },
+  { crate = "openssl", reason = "native C library; use rustls unless justified in native-deps.toml" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

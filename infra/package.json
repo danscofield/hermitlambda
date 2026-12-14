@@ -1,0 +1,19 @@
+{
+  "name": "hermit-control-plane-infra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CDK app for the tenant task runner control plane (hermit account).",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "synth": "cdk synth"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1150.0",
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.8.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

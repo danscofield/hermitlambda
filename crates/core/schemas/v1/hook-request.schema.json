@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermitlambda.invalid/schemas/v1/hook-request.schema.json",
+  "title": "Scope-down hook request (R-HOOK-02, R-HOOK-04)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["api_version", "task", "config"],
+  "properties": {
+    "api_version": { "const": 1 },
+    "task": {
+      "type": "object", "additionalProperties": false,
+      "required": ["task_id", "task_type", "owner", "delivery", "timeout_seconds", "input_size", "input_sha256"],
+      "properties": {
+        "task_id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+        "task_type": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+        "owner": { "type": "string", "minLength": 1 },
+        "delivery": { "enum": ["s3", "stream"] },
+        "timeout_seconds": { "type": "integer", "minimum": 1 },
+        "input_size": { "type": "integer", "minimum": 0 },
+        "input_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "config": {},
+    "input_b64": { "type": "string", "description": "Present only when pass_input = true (R-HOOK-04)." }
+  }
+}

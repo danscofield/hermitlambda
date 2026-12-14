@@ -1,0 +1,19 @@
+[package]
+name = "hermit-finalization"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+hermit-core = { path = "../core" }
+hermit-store = { path = "../store" }
+thiserror = "2.0.21"
+
+[dev-dependencies]
+proptest.workspace = true
+hermit-testkit.workspace = true

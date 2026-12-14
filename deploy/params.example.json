@@ -1,0 +1,12 @@
+{
+  "region": "us-west-2",
+  "accounts": {
+    "hermit": { "accountId": "111111111111", "profile": "hermit" },
+    "sandbox": { "accountId": "222222222222", "profile": "sandbox" },
+    "client": { "accountId": "333333333333", "profile": "default" }
+  },
+  "preflight": {
+    "probeAccount": "sandbox",
+    "probeRoleArn": "arn:aws:iam::222222222222:role/example-preflight-probe-role"
+  }
+}

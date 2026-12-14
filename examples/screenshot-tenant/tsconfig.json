@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node", "aws-lambda"],
+    "noEmit": true
+  },
+  "include": ["tenant/src", "tenant/test", "proxy/src", "infra"],
+  "exclude": ["node_modules", "cdk.out"]
+}

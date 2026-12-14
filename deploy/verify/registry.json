@@ -1,0 +1,46 @@
+{
+  "settings": {
+    "control_plane_account": "111111111111"
+  },
+  "task_types": [
+    {
+      "id": "screenshot",
+      "function": "arn:aws:lambda:us-west-2:222222222222:function:ScreenshotTenant-TenantFunction-EXAMPLE",
+      "delivery": "s3",
+      "output_access": "presigned",
+      "credentials": "none",
+      "timeout_seconds": 90,
+      "max_input_bytes": 4096,
+      "input_mode": "inline",
+      "network": "egress-filtered",
+      "base_role": "arn:aws:iam::111111111111:role/HermitControlPlane-DefaultBaseRole-EXAMPLE",
+      "output_bucket": "arn:aws:s3:::hermit-output-bucket-example",
+      "output_keys": [
+        "screenshot.png",
+        "_status.json"
+      ],
+      "extra_error_codes": [
+        "INVALID_URL",
+        "NAVIGATION_FAILED"
+      ]
+    },
+    {
+      "id": "streamtest",
+      "function": "arn:aws:lambda:us-west-2:222222222222:function:StreamTenantA1",
+      "delivery": "stream",
+      "output_access": "presigned",
+      "credentials": "none",
+      "timeout_seconds": 100,
+      "max_input_bytes": 256,
+      "input_mode": "inline",
+      "network": "egress-filtered",
+      "base_role": "arn:aws:iam::111111111111:role/HermitControlPlane-DefaultBaseRole-EXAMPLE",
+      "output_bucket": "arn:aws:s3:::hermit-output-bucket-example",
+      "output_keys": [
+        "_status.json"
+      ],
+      "max_stream_bytes": 4096,
+      "idle_timeout_seconds": 20
+    }
+  ]
+}

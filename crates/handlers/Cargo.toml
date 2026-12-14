@@ -1,0 +1,71 @@
+[package]
+name = "hermit-handlers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+[lints]
+workspace = true
+[dependencies]
+hermit-lambda-common = { path = "../lambda-common" }
+hermit-core = { path = "../core" }
+hermit-cvm = { path = "../cvm" }
+hermit-hooks = { path = "../hooks" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+tracing = "0.1"
+lambda_runtime = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+hermit-api = { path = "../api" }
+hermit-registry = { path = "../registry" }
+hermit-store = { path = "../store" }
+hermit-finalization = { path = "../finalization" }
+uuid = { version = "1.29.3", features = ["v4"] }
+base64 = "0.22"
+aws-config = { version = "1", default-features = false, features = ["behavior-version-latest", "rt-tokio"] }
+aws-smithy-http-client = { version = "1", features = ["rustls-ring"] }
+aws-smithy-types = "1"
+aws-sdk-s3 = { version = "1", default-features = false, features = ["rt-tokio"] }
+aws-sdk-lambda = { version = "1", default-features = false, features = ["rt-tokio"] }
+aws-sdk-ssm = { version = "1", default-features = false, features = ["rt-tokio"] }
+hermit-dispatcher = { path = "../dispatcher" }
+hermit-streamer = { path = "../streamer" }
+bytes = "1"
+sha2 = "0.10"
+http = "1"
+[dev-dependencies]
+http-body = "1"
+[[bin]]
+name = "hook"
+path = "src/bin/hook.rs"
+
+[[bin]]
+name = "cvm"
+path = "src/bin/cvm.rs"
+
+[[bin]]
+name = "api"
+path = "src/bin/api.rs"
+
+[[bin]]
+name = "dispatcher"
+path = "src/bin/dispatcher.rs"
+
+[[bin]]
+name = "streamer"
+path = "src/bin/streamer.rs"
+
+[[bin]]
+name = "status-updater"
+path = "src/bin/status-updater.rs"
+
+[[bin]]
+name = "finalizer"
+path = "src/bin/finalizer.rs"
+
+[[bin]]
+name = "sweeper"
+path = "src/bin/sweeper.rs"

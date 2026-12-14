@@ -1,0 +1,6 @@
+node_modules
+cdk.out
+tenant
+infra
+.git
+*.md

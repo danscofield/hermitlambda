@@ -1,0 +1,15 @@
+# R-NFR-05: every dependency that links a native library written in a memory-unsafe language
+# must be listed here with a written justification. The build fails otherwise
+# (scripts/check-gates.py). Format:
+#
+# [[native]]
+# crate = "name"
+# justification = "why no memory-safe alternative is acceptable"
+
+[[native]]
+crate = "wasm-bindgen-shared"
+justification = "Declares `links` only to prevent duplicate wasm-bindgen versions; contains no native code and is reachable only through wasm32-only target dependencies of getrandom, never compiled for the host or Lambda targets."
+
+[[native]]
+crate = "ring"
+justification = "TLS crypto primitives for rustls, required by the AWS SDK clients in the Lambda handlers (crates/lambda-common). It is the maintained rustls provider that cross-compiles to aarch64-unknown-linux-musl with zig; aws-lc-rs was rejected because its CMake/C build is less reliable for that target. No pure-Rust rustls provider is production-ready. Never used for tenant data; only TLS to AWS endpoints."

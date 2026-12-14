@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermitlambda.invalid/schemas/v1/hook-response.schema.json",
+  "title": "Scope-down hook response (R-HOOK-02)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["api_version", "session_policy"],
+  "properties": {
+    "api_version": { "const": 1 },
+    "session_policy": { "type": "object" },
+    "managed_policy_arns": { "type": "array", "items": { "type": "string" } },
+    "session_tags": { "type": "object", "additionalProperties": { "type": "string" } },
+    "duration_seconds": { "type": "integer", "minimum": 900 }
+  }
+}

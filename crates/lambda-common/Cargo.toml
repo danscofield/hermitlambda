@@ -1,0 +1,37 @@
+[package]
+name = "hermit-lambda-common"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+[lints]
+workspace = true
+[dependencies]
+hermit-core = { path = "../core" }
+hermit-store = { path = "../store" }
+hermit-cvm = { path = "../cvm" }
+hermit-hooks = { path = "../hooks" }
+hermit-finalization = { path = "../finalization" }
+hermit-dispatcher = { path = "../dispatcher" }
+hermit-streamer = { path = "../streamer" }
+hermit-registry = { path = "../registry" }
+lambda_runtime = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+aws-config = { version = "1", default-features = false, features = ["behavior-version-latest", "rt-tokio"] }
+aws-smithy-http-client = { version = "1", features = ["rustls-ring"] }
+aws-smithy-types = "1"
+aws-sdk-dynamodb = { version = "1", default-features = false, features = ["rt-tokio"] }
+aws-sdk-s3 = { version = "1", default-features = false, features = ["rt-tokio"] }
+aws-sdk-sts = { version = "1", default-features = false, features = ["rt-tokio"] }
+aws-sdk-lambda = { version = "1", default-features = false, features = ["rt-tokio"] }
+aws-sdk-ssm = { version = "1", default-features = false, features = ["rt-tokio"] }
+base64 = "0.22"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+serde_dynamo = { version = "4", features = ["aws-sdk-dynamodb+1"] }
+thiserror = "2.0.21"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "json", "env-filter"] }
+[dev-dependencies]
+proptest.workspace = true

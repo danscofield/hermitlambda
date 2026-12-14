@@ -1,0 +1,35 @@
+[package]
+name = "hermit-proxy-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Standalone workspace: keeps the fuzz crate (and its Cargo.lock) out of the main
+# workspace, its build gates and the release image. Run with `cargo +nightly fuzz run <target>`
+# from crates/proxy (requires cargo-fuzz).
+[workspace]
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+hermit-proxy = { path = ".." }
+
+[[bin]]
+name = "client_hello"
+path = "fuzz_targets/client_hello.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "allowlist"
+path = "fuzz_targets/allowlist.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "connect_request"
+path = "fuzz_targets/connect_request.rs"
+test = false
+doc = false
